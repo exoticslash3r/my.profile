@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FUCK YOU FAGGOT</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000; /* pure black */
+      color: #fff;      
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      margin: 40px 0;
+      color: #ff0000; /* bright red */
+      text-shadow: 0 0 12px #ff0000, 0 0 24px #ff3333;
+    }
+    .image-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    img {
+      width: 50%;   
+      height: auto; 
+      border-radius: 12px;
+    }
+    .note {
+      margin-top: 30px;
+      padding: 12px 40px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ffffff; /* bright white text */
+      border-radius: 4px; /* subtle corners like taskbar */
+      background: rgba(60, 60, 60, 0.6); /* translucent dark gray */
+      backdrop-filter: blur(10px); /* glassy effect */
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 1px 5px rgba(0,0,0,0.5);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+    /* YouTube iframe styling */
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* Prevent interaction */
+      z-index: -1; /* Place behind other content */
+    }
+    /* Music control button */
+    .music-button {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255, 0, 0, 0.7);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background YouTube Music -->
+  <iframe id="bgMusic" 
+    src="https://www.youtube.com/embed/_Pyw7VFrzSY?autoplay=1&mute=1&loop=1&playlist=_Pyw7VFrzSY" 
+    frameborder="0" 
+    allow="autoplay; fullscreen" 
+    allowfullscreen>
+  </iframe>
+
+  <!-- Music control button -->
+  <button class="music-button" onclick="toggleMusic()">Pause Music</button>
+
+  <h1>MY PROFILEE &gt;_&lt;</h1>
+  <div class="image-container">
+    <img src="https://i.postimg.cc/NymYbHsQ/image.png" alt="Profile Picture">
+    <div class="note">people i doxxed:
+    E-girls: 120
+    E-boys: 100
+    Pedophiles: 150
+    Larps: 83
+    Skids: 75
+total:528 people doxxed by me :) i dont regret my activities and i hope this fucking site gets down faster than you could think
+
+even tho life is so fucking boring why dont just end it :) and i got some shit about thee yk darius team right? his members are full skids and shit and yeah just hackers wannabe and darius is an 11 yo kid so lets change off the topic now guys js so yk i respect all of yall js so yall know the doxxes has an point like i dont doxx for no reason</div>
+  </div>
+
+  <script>
+    const iframe = document.getElementById('bgMusic');
+    const btn = document.querySelector('.music-button');
+    let isPlaying = true;
+
+    function toggleMusic() {
+      // PostMessage API to control YouTube iframe
+      if (isPlaying) {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        btn.textContent = 'Play Music';
+      } else {
+        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+        btn.textContent = 'Pause Music';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Enable YouTube API control
+    const src = iframe.src;
+    iframe.src = src + "&enablejsapi=1";
+  </script>
+</body>
+</html>
